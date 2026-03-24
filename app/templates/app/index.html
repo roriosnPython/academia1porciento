@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academia 1%</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- AOS -->
+    <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #000;
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .navbar-brand {
+            font-size: 1.3rem;
+        }
+
+        .highlight {
+            color: #a020f0;
+            text-shadow: 0 0 15px rgba(160, 32, 240, 0.8);
+        }
+
+        .small-text {
+            color: #aaa;
+            font-size: 0.9rem;
+            opacity: 0;
+            transform: translateY(-10px);
+            animation: fadeSlide 1s ease forwards, glowText 2s ease-in-out 1s infinite alternate;
+        }
+
+        @keyframes fadeSlide {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes glowText {
+            from {
+                text-shadow: 0 0 5px rgba(160, 32, 240, 0.3);
+            }
+
+            to {
+                text-shadow: 0 0 15px rgba(160, 32, 240, 0.9);
+            }
+        }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            flex-direction: column;
+            padding: 40px 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 700;
+        }
+
+        .subtitle {
+            margin-top: 15px;
+            font-size: 1.1rem;
+            color: #bbb;
+            max-width: 600px;
+        }
+
+        /* FORM */
+        .form-section {
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .form-box {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 400px;
+            margin: auto;
+        }
+
+        .form-control {
+            background: #111;
+            border: none;
+            color: #fff;
+            padding: 12px;
+        }
+
+        .form-control:focus {
+            box-shadow: 0 0 0 2px rgba(160, 32, 240, 0.4);
+        }
+
+        .btn-purple {
+            background: linear-gradient(135deg, #a020f0, #7a0fd1);
+            border: none;
+            padding: 12px;
+            width: 100%;
+            margin-top: 15px;
+            font-weight: 600;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .btn-purple:hover {
+            transform: scale(1.04);
+        }
+
+        /* LOADING BUTTON */
+        .btn-loading {
+            pointer-events: none;
+            opacity: 0.8;
+        }
+
+        .spinner {
+            width: 18px;
+            height: 18px;
+            border: 2px solid #fff;
+            border-top: 2px solid transparent;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+            display: inline-block;
+            vertical-align: middle;
+            margin-left: 8px;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* FEATURES */
+        .features {
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .feature {
+            margin: 20px 0;
+            font-size: 1.2rem;
+            color: #ccc;
+        }
+
+        /* MOBILE */
+        @media (max-width: 576px) {
+            .navbar .ms-auto {
+                width: 100%;
+                text-align: center !important;
+                margin-top: 5px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-black py-3">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">
+                ACADEM<span class="highlight">1</span>A<span class="highlight">%</span>
+            </a>
+
+            <div class="text-end">
+                <span class="d-none d-sm-inline">El cambio comienza hoy</span>
+                <span class="d-inline d-sm-none">El cambio comienza hoy</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <h1 data-aos="fade-up">
+            ACADEM<span class="highlight">1</span>A<span class="highlight">%</span>
+        </h1>
+        <p class="subtitle mt-4" data-aos="fade-up" data-aos-delay="200">
+            Al dejar tu correo, recibirás recursos gratuitos diseñados para brindarte conocimiento práctico, estrategias
+            efectivas y herramientas aplicables desde hoy.
+        </p>
+    </section>
+
+    <!-- FORM SECTION -->
+    <section class="form-section">
+
+        <!-- PRE FORM -->
+        <div id="preForm" data-aos="fade-up">
+            <h2>Accede a mentoría gratuita</h2>
+            <p class="subtitle mx-auto">
+                Contenido exclusivo para quienes quieren avanzar en serio
+            </p>
+            <button class="btn btn-purple mt-4" onclick="mostrarFormulario()">
+                Desbloquear acceso
+            </button>
+        </div>
+
+        <!-- FORM -->
+        <div id="formBox" class="form-box d-none mt-5">
+            <h2 class="mb-5 "><strong>Recibiras el link a la carpeta de recursos de Google Drive en tu correo</strong>
+                (asegurate de escribirlo correctamente).</h2>
+            <p class="mb-3 text-start">Tu nombre:</p>
+            <input type="text" class="form-control mb-3" placeholder="Ingresa tu nombre">
+            <p class="mb-3 text-start">Tu email:</p>
+            <input type="email" class="form-control mb-4" placeholder="Ingresa tu correo">
+            <button id="submitBtn" class="btn btn-purple" onclick="enviarFormulario()">
+                Acceder ahora
+            </button>
+        </div>
+
+    </section>
+
+    <!-- FEATURES -->
+    <section class="features">
+        <div class="container">
+            <div class="feature" data-aos="fade-up">Mentoría real</div>
+            <div class="feature" data-aos="fade-up" data-aos-delay="100">Resultados comprobados</div>
+            <div class="feature" data-aos="fade-up" data-aos-delay="200">Cupos limitados</div>
+        </div>
+    </section>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        (function () {
+            emailjs.init("vRdZxJVD3NqzwE0AS"); // <-- reemplaza esto
+        })();
+        AOS.init({ duration: 1000, once: true });
+
+        function mostrarFormulario() {
+            document.getElementById("preForm").style.display = "none";
+            const form = document.getElementById("formBox");
+            form.classList.remove("d-none");
+            form.style.opacity = 0;
+
+            setTimeout(() => {
+                form.style.transition = "0.5s";
+                form.style.opacity = 1;
+            }, 50);
+        }
+
+      function enviarFormulario() {
+    const btn = document.getElementById("submitBtn");
+
+    const nombre = document.querySelector('input[type="text"]').value;
+    const email = document.querySelector('input[type="email"]').value;
+
+    // VALIDACIÓN SIMPLE
+    if (!nombre || !email) {
+        alert("Por favor completa todos los campos");
+        return;
+    }
+
+    // LOADING
+    btn.classList.add("btn-loading");
+    btn.innerHTML = 'Enviando <span class="spinner"></span>';
+
+    // ENVÍO EMAILJS
+    emailjs.send("service_pp21h0e", "template_g198upy", {
+        name: nombre,
+        email: email
+    })
+    .then(function(response) {
+
+        btn.innerHTML = "Acceso concedido 🚀";
+
+    }, function(error) {
+
+        btn.classList.remove("btn-loading");
+        btn.innerHTML = "Error, intenta nuevamente";
+
+        console.log("ERROR:", error);
+    });
+}
+    </script>
+
+</body>
+
+</html>
